@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎄 聖誕限定治癒桌布免費領取 🎁</title>
+    <!-- 引入 LINE 官方 LIFF SDK -->
+    <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f7f5f0; /* 米色溫暖背景 */
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+            text-align: center;
+        }
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            max-width: 400px;
+            width: 100%;
+        }
+        h2 {
+            color: #2d5a27; /* 墨綠色 */
+            margin-bottom: 10px;
+        }
+        p {
+            font-size: 15px;
+            line-height: 1.6;
+            color: #666;
+            margin-bottom: 25px;
+        }
+        .btn {
+            background-color: #2d5a27;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            width: 100%;
+            box-shadow: 0 5px 15px rgba(45, 90, 39, 0.2);
+            transition: all 0.2s ease;
+        }
+        .btn:active {
+            transform: scale(0.98);
+        }
+        .success-box {
+            display: none;
+            animation: fadeIn 0.5s ease forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <!-- 初始分享任務畫面 -->
+        <div id="share-section">
+            <h2>🎄 解鎖聖誕暖心桌布 ❄️</h2>
+            <p>
+                這份冬日暖心禮物正在等著你！<br>
+                點擊下方按鈕，分享這份喜悅給 <strong>3 位 LINE 好友</strong>（或群組），即可立刻全自動解鎖無水印高清桌布！
+            </p>
+            <button class="btn" onclick="shareToFriends()">🎁 挑選 3 位好友送禮</button>
+        </div>
+
+        <!-- 分享成功後，自動顯現的下載畫面 -->
+        <div id="success-section" class="success-box">
+            <h2 style="color: #c94c4c;">🎉 恭喜解鎖成功！</h2>
+            <p>
+                感謝您的熱情分享！❤️<br>
+                暖心的小女孩桌布已經準備好了，點擊下方連結立刻下載高清無水印原圖吧！
+            </p>
+            <!-- 填入您的雲端硬碟高清大圖下載連結 -->
+<a href="https://wdagovtw-my.sharepoint.com/:f:/g/personal/sammiyang3_wda_gov_tw/IgAyi2e-S0d8Qp0IVJcH0iF7AUXJshcBIGPke9DF-Q1ZgE8?e=JfG5EH" target="_blank">
+    <button class="btn" style="background-color: #c94c4c; box-shadow: 0 5px 15px rgba(201, 76, 76, 0.2);">⬇️ 點我下載高清桌布</button>
+</a>
+        </div>
+    </div>
+
+    <script>
+        // 1. 初始化 LIFF 專案 (將 'YOUR_LIFF_ID' 替換為您在 LINE 開發者後台拿到的 LIFF ID)
+        liff.init({ liffId: "YOUR_LIFF_ID" })
+            .then(() => {
+                if (!liff.isLoggedIn()) {
+                    liff.login(); // 強制用戶在 LINE 內登入，以利偵測分享
+                }
+            })
+            .catch((err) => {
+                console.error("LIFF 初始化失敗", err);
+            });
+
+        // 2. 執行分享邏輯
+        function shareToFriends() {
+            // 檢查 LINE 是否支援 ShareTargetPicker
+            if (liff.isApiAvailable('shareTargetPicker')) {
+                liff.shareTargetPicker([
+                    {
+                        "type": "text",
+                        // 這是用戶分享給他朋友時，他朋友收到的文字與您的 LINE@ 連結！
+                        "text": "嗨！我剛剛領到了超美的 12 月聖誕跨年限定桌布 🎄✨ 非常療癒！推薦給你～加入官方 LINE 輸入「聖誕快樂」也可以免費領取喔 🎁 👉 https://line.me/R/ti/p/@hs035343011"
+                    }
+                ], {
+                    // 設定強制最少選擇 3 個人（LINE 底層限制，100% 準確防走漏）
+                    minTargetCount: 3
+                })
+                .then((res) => {
+                    if (res) {
+                        // 分享成功！隱藏分享按鈕，自動秀出下載按鈕
+                        document.getElementById("share-section").style.display = "none";
+                        document.getElementById("success-section").style.display = "block";
+                    } else {
+                        // 用戶在好友名單點了取消
+                        alert("分享已取消，需要成功分享給 3 位好友才能解鎖喔！");
+                    }
+                })
+                .catch((error) => {
+                    console.error("分享失敗:", error);
+                });
+            } else {
+                alert("請使用手機 LINE 點擊此連結，才能順利執行分享喔！");
+            }
+        }
+    </script>
+</body>
+</html>
